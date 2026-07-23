@@ -1,0 +1,96 @@
+.page-header {
+  background-color: #000000;
+  color: #FFFFFF;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+}
+
+.story,
+.statement-faith,
+.leadership {
+  padding: 64px 24px;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.story-text {
+  color: #333333;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.vision-mission {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 0 24px 64px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.vm-card {
+  background-color: #F7FAFC;
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+}
+
+.vm-card h3 {
+  color: #38A9E1;
+  margin-bottom: 12px;
+}
+
+.vm-card p {
+  color: #333333;
+  line-height: 1.6;
+}
+
+.core-values {
+  background-color: #F7FAFC;
+  padding: 64px 24px;
+}
+
+.core-values-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.value-card {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  padding: 28px 24px;
+  text-align: center;
+  border: 1px solid #E5E5E5;
+}
+
+.value-card h3 {
+  color: #38A9E1;
+  margin-bottom: 8px;
+}
+
+.value-card p {
+  color: #555555;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .page-header h1 {
+    font-size: 3rem;
+  }
+
+  .vision-mission {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .core-values-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

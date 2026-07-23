@@ -1,0 +1,64 @@
+.expect-section,
+.faq-section {
+  padding: 64px 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.expect-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.expect-card {
+  background-color: #F7FAFC;
+  border-radius: 8px;
+  padding: 28px 24px;
+}
+
+.expect-card h3 {
+  color: #38A9E1;
+  margin-bottom: 12px;
+}
+
+.expect-card p,
+.expect-card li {
+  color: #555555;
+  line-height: 1.6;
+}
+
+.expect-card ul {
+  list-style: none;
+}
+
+.expect-card li {
+  margin-bottom: 6px;
+}
+
+.faq-section {
+  background-color: #FFFFFF;
+}
+
+.cta {
+  background-color: #38A9E1;
+  text-align: center;
+  color: #FFFFFF;
+  padding: 64px 24px;
+}
+
+.cta h2 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.cta p {
+  margin-bottom: 24px;
+  font-size: 1.05rem;
+}
+
+@media (min-width: 768px) {
+  .expect-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,0 +1,125 @@
+.scripture-section {
+  padding: 64px 24px 32px;
+}
+
+.scripture-box {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 32px;
+  border-left: 4px solid #38A9E1;
+  background-color: #F7FAFC;
+}
+
+.scripture-text {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #333333;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.scripture-reference {
+  color: #38A9E1;
+  font-weight: 600;
+}
+
+.why-give {
+  padding: 32px 24px 64px;
+}
+
+.give-details {
+  padding: 0 24px 64px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.give-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.bank-details {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.bank-row {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.bank-row:last-child {
+  border-bottom: none;
+}
+
+.bank-label {
+  color: #888888;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.bank-value {
+  color: #000000;
+  font-weight: 600;
+}
+
+.qr-placeholder {
+  text-align: center;
+}
+
+.qr-box {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 12px;
+  background-color: #F0F0F0;
+  border: 2px dashed #CCCCCC;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #999999;
+  font-weight: 600;
+  padding: 16px;
+}
+
+.qr-placeholder p {
+  color: #666666;
+  font-size: 0.9rem;
+}
+
+.thank-you {
+  background-color: #000000;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 64px 24px;
+}
+
+.thank-you h2 {
+  color: #38A9E1;
+  margin-bottom: 12px;
+  font-size: 1.8rem;
+}
+
+.thank-you p {
+  color: #E5E5E5;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .give-grid {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}

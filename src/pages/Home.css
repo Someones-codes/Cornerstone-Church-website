@@ -1,0 +1,126 @@
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #FFFFFF;
+  padding: 24px;
+  max-width: 700px;
+}
+
+.hero-content h1 {
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  margin-bottom: 32px;
+  color: #E5E5E5;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.welcome,
+.about-preview,
+.service-times,
+.cta {
+  padding: 64px 24px;
+}
+
+.about-preview {
+  background-color: #F7FAFC;
+  text-align: center;
+}
+
+.about-preview-button {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.service-times-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.service-time {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #38A9E1;
+  margin: 8px 0 4px;
+}
+
+.service-label {
+  color: #555555;
+}
+
+.cta {
+  background-color: #39a5db;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.cta h2 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.cta p {
+  margin-bottom: 24px;
+  font-size: 1.05rem;
+}
+
+@media (min-width: 768px) {
+  .hero-content h1 {
+    font-size: 3.2rem;
+  }
+
+  .hero-buttons {
+    flex-direction: row;
+  }
+
+  .service-times-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

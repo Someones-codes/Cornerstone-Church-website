@@ -1,0 +1,77 @@
+.ministry-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ministry-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.ministry-card-image {
+  height: 180px;
+  background-color: #38A9E1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ministry-card-image span {
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.ministry-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.ministry-card:hover .ministry-card-image img {
+  transform: scale(1.08);
+}
+
+.ministry-card-body {
+  padding: 24px;
+}
+
+.ministry-card-body h3 {
+  margin-bottom: 8px;
+  color: #000000;
+}
+
+.ministry-card-description {
+  color: #555555;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.ministry-card-meeting {
+  color: #38A9E1;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.ministry-card-link {
+  display: inline-block;
+  color: #000000;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid #38A9E1;
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+}
+
+.ministry-card-link:hover {
+  color: #38A9E1;
+}
