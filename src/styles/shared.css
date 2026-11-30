@@ -1,0 +1,104 @@
+/* ==========================================================
+   SHARED STYLES
+   Pieces used by more than one page. Define them once here.
+   ========================================================== */
+
+/* ---------- Accent color rotation ----------
+   Cards inside these grids get a rotating --accent color:
+   orange, blue, pink, lime, then repeat. */
+:is(
+    .ministries-grid,
+    .service-times-grid,
+    .core-values-grid,
+    .expect-grid,
+    .vision-mission
+  )
+  > :nth-child(4n + 1) {
+  --accent: var(--color-orange);
+}
+
+:is(
+    .ministries-grid,
+    .service-times-grid,
+    .core-values-grid,
+    .expect-grid,
+    .vision-mission
+  )
+  > :nth-child(4n + 2) {
+  --accent: var(--color-blue);
+}
+
+:is(
+    .ministries-grid,
+    .service-times-grid,
+    .core-values-grid,
+    .expect-grid,
+    .vision-mission
+  )
+  > :nth-child(4n + 3) {
+  --accent: var(--color-pink);
+}
+
+:is(
+    .ministries-grid,
+    .service-times-grid,
+    .core-values-grid,
+    .expect-grid,
+    .vision-mission
+  )
+  > :nth-child(4n + 4) {
+  --accent: var(--color-lime);
+}
+
+/* ---------- Page header banner (About, Ministries, New Here, Give, Contact) ---------- */
+.page-header {
+  position: relative;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  padding: 72px 24px 64px;
+  text-align: center;
+}
+
+.page-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--brand-stripe);
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+}
+
+.page-header p {
+  margin-top: 12px;
+  color: #D9D9D9;
+  font-size: 1.05rem;
+}
+
+/* ---------- Call-to-action band (Home, New Here) ---------- */
+.cta {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  text-align: center;
+  padding: 64px 24px;
+}
+
+.cta h2 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.cta p {
+  margin-bottom: 24px;
+  font-size: 1.05rem;
+}
+
+@media (min-width: 768px) {
+  .page-header h1 {
+    font-size: 3rem;
+  }
+}

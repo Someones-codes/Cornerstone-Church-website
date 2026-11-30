@@ -17,7 +17,7 @@
 }
 
 .contact-icon {
-  color: #38A9E1;
+  color: var(--color-primary);
   font-size: 1.3rem;
   margin-top: 4px;
   flex-shrink: 0;
@@ -25,18 +25,19 @@
 
 .contact-info-item h4 {
   margin-bottom: 4px;
-  color: #000000;
+  color: var(--color-ink);
 }
 
 .contact-info-item p,
 .contact-info-item a {
-  color: #555555;
+  color: var(--color-muted);
   text-decoration: none;
   line-height: 1.5;
+  transition: color 0.2s ease;
 }
 
 .contact-info-item a:hover {
-  color: #38A9E1;
+  color: var(--color-primary);
 }
 
 .contact-socials {
@@ -46,17 +47,19 @@
 }
 
 .contact-socials a {
-  color: #000000;
+  color: var(--color-ink);
   font-size: 1.4rem;
+  transition: color 0.2s ease;
 }
 
 .contact-socials a:hover {
-  color: #38A9E1;
+  color: var(--color-primary);
 }
 
 .contact-form-wrapper {
-  background-color: #F7FAFC;
-  border-radius: 8px;
+  background-color: var(--color-surface);
+  border-top: 4px solid var(--color-orange);
+  border-radius: var(--radius);
   padding: 32px 24px;
 }
 

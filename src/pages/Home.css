@@ -4,23 +4,35 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #000000;
+  background-color: var(--color-ink);
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   overflow: hidden;
 }
 
+/* Flat dark layer so the text stays readable over any photo */
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.7) 100%);
+  background-color: rgba(17, 17, 17, 0.6);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--brand-stripe);
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
   text-align: center;
-  color: #FFFFFF;
+  color: var(--color-white);
   padding: 24px;
   max-width: 700px;
 }
@@ -28,7 +40,6 @@
 .hero-content h1 {
   font-size: 2.2rem;
   margin-bottom: 16px;
-  line-height: 1.2;
 }
 
 .hero-content p {
@@ -46,13 +57,12 @@
 
 .welcome,
 .about-preview,
-.service-times,
-.cta {
+.service-times {
   padding: 64px 24px;
 }
 
 .about-preview {
-  background-color: #F7FAFC;
+  background-color: var(--color-surface);
   text-align: center;
 }
 
@@ -62,18 +72,21 @@
   margin-top: 8px;
 }
 
+/* Cards are capped at 320px and centered, so one card or many both look right */
 .service-times-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
+  justify-content: center;
   gap: 24px;
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
 .service-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E5E5E5;
-  border-radius: 8px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--accent, var(--color-primary));
+  border-radius: var(--radius);
   padding: 32px 24px;
   text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -81,34 +94,64 @@
 
 .service-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-md);
+}
+
+.service-card h3 {
+  color: var(--color-ink);
 }
 
 .service-time {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  color: #38A9E1;
+  color: var(--color-primary);
   margin: 8px 0 4px;
 }
 
 .service-label {
-  color: #555555;
+  color: var(--color-muted);
 }
 
+/* ==========================================================
+   CTA SECTION (with background image)
+   ========================================================== */
 .cta {
-  background-color: #39a5db;
+  position: relative;
+  padding: 96px 24px;
   text-align: center;
-  color: #FFFFFF;
+  background-color: var(--color-ink);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--color-white);
+  overflow: hidden;
 }
 
-.cta h2 {
-  font-size: 1.8rem;
-  margin-bottom: 8px;
+/* Dark tint so the white text stays readable over the photo */
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(17, 17, 17, 0.65);
+  z-index: 0;
 }
 
-.cta p {
-  margin-bottom: 24px;
-  font-size: 1.05rem;
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta-content h2 {
+  color: var(--color-white);
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.cta-content p {
+  color: #E5E5E5;
+  margin-bottom: 32px;
 }
 
 @media (min-width: 768px) {
@@ -120,7 +163,7 @@
     flex-direction: row;
   }
 
-  .service-times-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .cta-content h2 {
+    font-size: 2.5rem;
   }
 }

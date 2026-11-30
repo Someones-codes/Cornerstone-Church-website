@@ -6,7 +6,7 @@
 
 .section-eyebrow {
   display: inline-block;
-  color: #38A9E1;
+  color: var(--color-primary);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -16,11 +16,22 @@
 
 .section-title h2 {
   font-size: 2rem;
-  margin-bottom: 12px;
-  color: #000000;
+  margin-bottom: 16px;
+  color: var(--color-ink);
+}
+
+/* Small four-color stripe under every section heading */
+.section-title h2::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: var(--brand-stripe);
 }
 
 .section-subtitle {
-  color: #555555;
-  line-height: 1.6;
+  color: var(--color-muted);
+  line-height: 1.7;
 }

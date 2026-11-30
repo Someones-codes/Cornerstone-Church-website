@@ -4,7 +4,7 @@
 }
 
 .faq-item {
-  border-bottom: 1px solid #E5E5E5;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .faq-question {
@@ -19,12 +19,17 @@
   text-align: left;
   font-size: 1rem;
   font-weight: 600;
-  color: #000000;
+  color: var(--color-ink);
+  transition: color 0.2s ease;
+}
+
+.faq-question:hover {
+  color: var(--color-primary);
 }
 
 .faq-icon {
   font-size: 1.4rem;
-  color: #38A9E1;
+  color: var(--color-primary);
   transition: transform 0.25s ease;
   flex-shrink: 0;
   margin-left: 16px;
@@ -46,6 +51,6 @@
 
 .faq-answer p {
   padding: 0 4px 20px;
-  color: #555555;
-  line-height: 1.6;
+  color: var(--color-muted);
+  line-height: 1.7;
 }

@@ -1,6 +1,85 @@
-/* Global styles will go here */
+/* ==========================================================
+   GLOBAL STYLES
+   1. Design tokens (colors, shadows, fonts)
+   2. Reset + base styles
+   ========================================================== */
+
+:root {
+  /* Brand colors, sampled from the new logo.
+     If the client supplies exact values, change them here only. */
+  --color-orange: #F58220;
+  --color-blue: #29A8E0;
+  --color-pink: #E5197E;
+  --color-lime: #C9D62C;
+
+  /* Main action color (buttons, links, small labels).
+     A slightly deeper pink so white text stays readable (accessibility). */
+  --color-primary: #C4106B;
+  --color-primary-dark: #9F0D56;
+
+  /* Neutrals */
+  --color-ink: #111111;
+  --color-text: #333333;
+  --color-muted: #5C5C5C;
+  --color-border: #E6E6E6;
+  --color-surface: #F7F7F7;
+  --color-white: #FFFFFF;
+
+  /* The four logo colors as flat blocks, used as a decorative stripe */
+  --brand-stripe: linear-gradient(
+    90deg,
+    var(--color-orange) 0 25%,
+    var(--color-blue) 25% 50%,
+    var(--color-pink) 50% 75%,
+    var(--color-lime) 75% 100%
+  );
+
+  /* Shape + depth */
+  --radius: 8px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 12px 24px rgba(0, 0, 0, 0.1);
+
+  /* Typography */
+  --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Visible keyboard focus ring (accessibility) */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
 }

@@ -12,19 +12,20 @@
 }
 
 .expect-card {
-  background-color: #F7FAFC;
-  border-radius: 8px;
+  background-color: var(--color-surface);
+  border-top: 4px solid var(--accent, var(--color-primary));
+  border-radius: var(--radius);
   padding: 28px 24px;
 }
 
 .expect-card h3 {
-  color: #38A9E1;
+  color: var(--color-ink);
   margin-bottom: 12px;
 }
 
 .expect-card p,
 .expect-card li {
-  color: #555555;
+  color: var(--color-muted);
   line-height: 1.6;
 }
 
@@ -34,27 +35,6 @@
 
 .expect-card li {
   margin-bottom: 6px;
-}
-
-.faq-section {
-  background-color: #FFFFFF;
-}
-
-.cta {
-  background-color: #38A9E1;
-  text-align: center;
-  color: #FFFFFF;
-  padding: 64px 24px;
-}
-
-.cta h2 {
-  font-size: 1.8rem;
-  margin-bottom: 8px;
-}
-
-.cta p {
-  margin-bottom: 24px;
-  font-size: 1.05rem;
 }
 
 @media (min-width: 768px) {

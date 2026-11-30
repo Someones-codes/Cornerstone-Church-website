@@ -1,21 +1,30 @@
-import { Link } from 'react-router-dom'
 import Button from '../components/Button/Button'
 import SectionTitle from '../components/SectionTitle/SectionTitle'
 import serviceTimes from '../data/serviceTimes'
-import heroImage from '../assets/images/hero.png'
 import './Home.css'
+
+// Hosted church hero image (Unsplash — free to use)
+const heroImage =
+  'https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1920&q=80'
+
+// CTA section background image (Unsplash — free to use)
+const ctaImage =
+  'https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1920&q=80'
 
 function Home() {
   return (
     <div>
-      <section className="hero" style={{ backgroundImage: `url(${heroImage})` }}>
+      <section
+        className="hero"
+        style={{ backgroundImage: `url(${heroImage})` }}
+      >
         <div className="hero-overlay"></div>
         <div className="hero-content" data-aos="fade-up">
-          <h1>Welcome to Cornerstone </h1>
+          <h1>Welcome to Cornerstone Church</h1>
           <p>A dynamic, vibrant family of believers in Pietermaritzburg</p>
           <div className="hero-buttons">
             <Button text="Plan Your Visit" to="/new-here" variant="primary" />
-            <Button text="Watch Online" to="/give" variant="outline" />
+            <Button text="Our Ministries" to="/ministries" variant="outline" />
           </div>
         </div>
       </section>
@@ -52,7 +61,10 @@ function Home() {
         </div>
       </section>
 
-      <section className="cta">
+      <section
+        className="cta"
+        style={{ backgroundImage: `url(${ctaImage})` }}
+      >
         <div className="cta-content" data-aos="fade-up">
           <h2>Ready to Take the Next Step?</h2>
           <p>We'd love to welcome you this Sunday</p>

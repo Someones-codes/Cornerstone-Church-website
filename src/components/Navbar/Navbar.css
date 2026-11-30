@@ -2,14 +2,22 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Four-color brand stripe along the top edge */
+.navbar::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: var(--brand-stripe);
 }
 
 .navbar-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 16px 24px;
+  padding: 12px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -20,13 +28,13 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: #000000;
+  color: var(--color-ink);
   font-weight: 700;
   font-size: 1.1rem;
 }
 
 .navbar-logo img {
-  height: 40px;
+  height: 44px;
   width: auto;
 }
 
@@ -46,7 +54,7 @@
   display: block;
   height: 3px;
   width: 100%;
-  background-color: #000000;
+  background-color: var(--color-ink);
   border-radius: 2px;
 }
 
@@ -56,11 +64,11 @@
   top: 100%;
   left: 0;
   right: 0;
-  background-color: #FFFFFF;
+  background-color: var(--color-white);
   flex-direction: column;
   padding: 16px 24px;
   gap: 16px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
 }
 
 .navbar-links.open {
@@ -69,12 +77,13 @@
 
 .navbar-links a {
   text-decoration: none;
-  color: #000000;
+  color: var(--color-ink);
   font-weight: 500;
+  transition: color 0.2s ease;
 }
 
 .navbar-links a:hover {
-  color: #38A9E1;
+  color: var(--color-primary);
 }
 
 @media (min-width: 768px) {
@@ -87,6 +96,7 @@
     display: flex;
     flex-direction: row;
     padding: 0;
+    gap: 28px;
     box-shadow: none;
   }
 }
