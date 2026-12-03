@@ -27,7 +27,7 @@ const previewMinistries = [...ministries]
 function Home() {
   usePageMeta(
     '',
-    'Cornerstone Church in Scottsville, Pietermaritzburg: a dynamic, vibrant family of believers. Join us on Sundays at 9:00 AM.',
+    'Cornerstone  in Scottsville, Pietermaritzburg: a dynamic, vibrant family of believers. Join us on Sundays at 9:00 AM.',
   )
 
   return (

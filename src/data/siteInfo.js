@@ -3,7 +3,7 @@
 const address = '45 Ridge Road, Scottsville, Pietermaritzburg, South Africa, 3201'
 
 const siteInfo = {
-  name: 'Cornerstone Church',
+  name: 'Cornerstone ',
   tagline: 'A dynamic, vibrant family of believers in Pietermaritzburg',
   address,
   phoneDisplay: '068 307 5346',
