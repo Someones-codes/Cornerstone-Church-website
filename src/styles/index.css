@@ -2,20 +2,21 @@
    GLOBAL STYLES
    1. Design tokens (colors, shadows, fonts)
    2. Reset + base styles
+   3. Accessibility helpers
    ========================================================== */
 
 :root {
-  /* Brand colors, sampled from the new logo.
+  /* Brand colors, sampled from the client's new logo.
      If the client supplies exact values, change them here only. */
-  --color-orange: #F58220;
-  --color-blue: #29A8E0;
-  --color-pink: #E5197E;
-  --color-lime: #C9D62C;
+  --color-orange: #FE7002;
+  --color-blue: #019CF6;
+  --color-pink: #F80372;
+  --color-lime: #C3E10C;
 
   /* Main action color (buttons, links, small labels).
      A slightly deeper pink so white text stays readable (accessibility). */
-  --color-primary: #C4106B;
-  --color-primary-dark: #9F0D56;
+  --color-primary: #D6046A;
+  --color-primary-dark: #AD0356;
 
   /* Neutrals */
   --color-ink: #111111;
@@ -78,8 +79,59 @@ button {
   font-family: inherit;
 }
 
-/* Visible keyboard focus ring (accessibility) */
+/* ---------- Accessibility ---------- */
+
+/* Visible keyboard focus ring */
 :focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
+}
+
+/* "Skip to main content" link: hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 12px 20px;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  border-radius: 0 0 6px 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* The skip link moves focus to <main>; no ring needed on a whole section */
+main:focus {
+  outline: none;
+}
+
+/* Hidden from sight but still readable by screen readers / bots */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* People who set "reduce motion" in their phone/computer settings get no animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

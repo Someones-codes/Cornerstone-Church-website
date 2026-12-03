@@ -11,7 +11,9 @@
     .service-times-grid,
     .core-values-grid,
     .expect-grid,
-    .vision-mission
+    .vision-mission,
+    .leaders-grid,
+    .gallery-grid
   )
   > :nth-child(4n + 1) {
   --accent: var(--color-orange);
@@ -22,7 +24,9 @@
     .service-times-grid,
     .core-values-grid,
     .expect-grid,
-    .vision-mission
+    .vision-mission,
+    .leaders-grid,
+    .gallery-grid
   )
   > :nth-child(4n + 2) {
   --accent: var(--color-blue);
@@ -33,7 +37,9 @@
     .service-times-grid,
     .core-values-grid,
     .expect-grid,
-    .vision-mission
+    .vision-mission,
+    .leaders-grid,
+    .gallery-grid
   )
   > :nth-child(4n + 3) {
   --accent: var(--color-pink);
@@ -44,61 +50,36 @@
     .service-times-grid,
     .core-values-grid,
     .expect-grid,
-    .vision-mission
+    .vision-mission,
+    .leaders-grid,
+    .gallery-grid
   )
   > :nth-child(4n + 4) {
   --accent: var(--color-lime);
 }
 
-/* ---------- Page header banner (About, Ministries, New Here, Give, Contact) ---------- */
-.page-header {
-  position: relative;
-  background-color: var(--color-ink);
-  color: var(--color-white);
-  padding: 72px 24px 64px;
-  text-align: center;
-}
-
-.page-header::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
-  background: var(--brand-stripe);
-}
-
-.page-header h1 {
-  font-size: 2.2rem;
-}
-
-.page-header p {
-  margin-top: 12px;
-  color: #D9D9D9;
-  font-size: 1.05rem;
-}
-
-/* ---------- Call-to-action band (Home, New Here) ---------- */
-.cta {
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  text-align: center;
-  padding: 64px 24px;
-}
-
-.cta h2 {
-  font-size: 1.8rem;
-  margin-bottom: 8px;
-}
-
-.cta p {
-  margin-bottom: 24px;
-  font-size: 1.05rem;
+/* ---------- Ministry card grid (Home preview + Ministries page) ---------- */
+.ministries-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
 }
 
 @media (min-width: 768px) {
-  .page-header h1 {
-    font-size: 3rem;
+  .ministries-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
+}
+
+@media (min-width: 1024px) {
+  .ministries-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Centered button under a section ---------- */
+.section-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
 }

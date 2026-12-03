@@ -11,9 +11,9 @@
   box-shadow: var(--shadow-md);
 }
 
-/* Placeholder image block, colored by the rotating --accent */
+/* Photo area. Without a photo it is a block in the rotating --accent colour */
 .ministry-card-image {
-  height: 180px;
+  height: 200px;
   background-color: var(--accent, var(--color-blue));
   display: flex;
   align-items: center;
@@ -29,20 +29,22 @@
   padding: 0 16px;
 }
 
-/* Used once real photos replace the placeholder block */
 .ministry-card-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   transition: transform 0.4s ease;
 }
 
+/* Image hover zoom */
 .ministry-card:hover .ministry-card-image img {
   transform: scale(1.08);
 }
 
 .ministry-card-body {
   padding: 24px;
+  border-top: 4px solid var(--accent, var(--color-blue));
 }
 
 .ministry-card-body h3 {

@@ -1,11 +1,21 @@
 import { Link } from 'react-router-dom'
 import './MinistryCard.css'
 
-function MinistryCard({ title, description, meetingTime }) {
+// One ministry. If `image` is null we show a coloured placeholder block instead.
+function MinistryCard({ title, description, meetingTime, image }) {
   return (
     <div className="ministry-card" data-aos="fade-up">
       <div className="ministry-card-image">
-        <span>{title}</span>
+        {image ? (
+          <img
+            src={image}
+            alt={`${title} at Cornerstone Church`}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <span>{title}</span>
+        )}
       </div>
       <div className="ministry-card-body">
         <h3>{title}</h3>

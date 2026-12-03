@@ -2,12 +2,45 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#C4106B" />
+
+    <!-- Browser tab icon + phone home-screen icon (the new circle logo) -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#D6046A" />
+
+    <!-- SEO: each page overrides title + description with the usePageMeta hook -->
     <title>Cornerstone Church | Scottsville, Pietermaritzburg</title>
+    <meta
+      name="description"
+      content="Cornerstone Church in Scottsville, Pietermaritzburg: a dynamic, vibrant family of believers. Join us on Sundays at 9:00 AM."
+    />
+
+    <!-- Open Graph: the preview card shown when the link is shared on WhatsApp, Facebook, etc.
+         NOTE: when the site moves to its real domain, change the two URLs below. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cornerstone Church" />
+    <meta property="og:title" content="Cornerstone Church | Scottsville, Pietermaritzburg" />
+    <meta
+      property="og:description"
+      content="A dynamic, vibrant family of believers in Pietermaritzburg. Join us on Sundays at 9:00 AM."
+    />
+    <meta property="og:image" content="https://cornerstone-church.netlify.app/og-image.png" />
+    <meta property="og:url" content="https://cornerstone-church.netlify.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <!-- Netlify Forms needs to find the contact form in the built HTML.
+         This hidden copy is what Netlify reads; the real form lives in ContactForm.jsx
+         and posts to it. Keep the field names identical in both places. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

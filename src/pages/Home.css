@@ -61,6 +61,13 @@
   padding: 64px 24px;
 }
 
+.ministries-preview,
+.gallery-preview {
+  padding: 64px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
 .about-preview {
   background-color: var(--color-surface);
   text-align: center;
@@ -112,48 +119,6 @@
   color: var(--color-muted);
 }
 
-/* ==========================================================
-   CTA SECTION (with background image)
-   ========================================================== */
-.cta {
-  position: relative;
-  padding: 96px 24px;
-  text-align: center;
-  background-color: var(--color-ink);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: var(--color-white);
-  overflow: hidden;
-}
-
-/* Dark tint so the white text stays readable over the photo */
-.cta::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: rgba(17, 17, 17, 0.65);
-  z-index: 0;
-}
-
-.cta-content {
-  position: relative;
-  z-index: 1;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.cta-content h2 {
-  color: var(--color-white);
-  font-size: 2rem;
-  margin-bottom: 16px;
-}
-
-.cta-content p {
-  color: #E5E5E5;
-  margin-bottom: 32px;
-}
-
 @media (min-width: 768px) {
   .hero-content h1 {
     font-size: 3.2rem;
@@ -161,9 +126,5 @@
 
   .hero-buttons {
     flex-direction: row;
-  }
-
-  .cta-content h2 {
-    font-size: 2.5rem;
   }
 }

@@ -1,16 +1,19 @@
 import SectionTitle from '../components/SectionTitle/SectionTitle'
+import PageHeader from '../components/PageHeader/PageHeader'
 import MinistryCard from '../components/MinistryCard/MinistryCard'
 import ministries from '../data/ministries'
+import usePageMeta from '../hooks/usePageMeta'
 import './Ministries.css'
 
 function Ministries() {
+  usePageMeta(
+    'Ministries',
+    'Kids Church, Youth, Campus Connect, Men, Women, Worship, Prayer and Outreach: find your place at Cornerstone Church.',
+  )
+
   return (
     <div>
-      <section className="page-header">
-        <div data-aos="fade-up">
-          <h1>Our Ministries</h1>
-        </div>
-      </section>
+      <PageHeader title="Our Ministries" />
 
       <section className="ministries-section">
         <SectionTitle
@@ -25,6 +28,7 @@ function Ministries() {
               title={ministry.title}
               description={ministry.description}
               meetingTime={ministry.meetingTime}
+              image={ministry.image}
             />
           ))}
         </div>

@@ -1,14 +1,18 @@
 import SectionTitle from '../components/SectionTitle/SectionTitle'
+import PageHeader from '../components/PageHeader/PageHeader'
+import bankDetails from '../data/bankDetails'
+import usePageMeta from '../hooks/usePageMeta'
 import './Give.css'
 
 function Give() {
+  usePageMeta(
+    'Give',
+    'Support the work of Cornerstone Church through your tithes and offerings by EFT / bank transfer.',
+  )
+
   return (
     <div>
-      <section className="page-header">
-        <div data-aos="fade-up">
-          <h1>Give</h1>
-        </div>
-      </section>
+      <PageHeader title="Give" />
 
       <section className="scripture-section">
         <div className="scripture-box" data-aos="fade-up">
@@ -33,26 +37,12 @@ function Give() {
         <SectionTitle eyebrow="How to Give" title="EFT / Bank Transfer" />
         <div className="give-grid">
           <div className="bank-details" data-aos="fade-up">
-            <div className="bank-row">
-              <span className="bank-label">Account Name</span>
-              <span className="bank-value">REPLACE WITH REAL ACCOUNT NAME</span>
-            </div>
-            <div className="bank-row">
-              <span className="bank-label">Bank</span>
-              <span className="bank-value">REPLACE WITH REAL BANK NAME</span>
-            </div>
-            <div className="bank-row">
-              <span className="bank-label">Account Number</span>
-              <span className="bank-value">REPLACE WITH REAL ACCOUNT NUMBER</span>
-            </div>
-            <div className="bank-row">
-              <span className="bank-label">Branch Code</span>
-              <span className="bank-value">REPLACE WITH REAL BRANCH CODE</span>
-            </div>
-            <div className="bank-row">
-              <span className="bank-label">Reference</span>
-              <span className="bank-value">Your Name + "Offering" or "Tithe"</span>
-            </div>
+            {bankDetails.map((detail) => (
+              <div className="bank-row" key={detail.id}>
+                <span className="bank-label">{detail.label}</span>
+                <span className="bank-value">{detail.value}</span>
+              </div>
+            ))}
           </div>
 
           <div className="qr-placeholder" data-aos="fade-up">

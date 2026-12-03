@@ -1,4 +1,6 @@
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-block;
   padding: 14px 32px;
   border-radius: 6px;
@@ -36,4 +38,22 @@
 .btn-outline:hover {
   background-color: var(--color-white);
   color: var(--color-primary);
+}
+
+/* Click ripple: a circle that grows and fades. It takes the text colour. */
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.35;
+  transform: scale(0);
+  pointer-events: none;
+  animation: btn-ripple 0.6s ease-out forwards;
+}
+
+@keyframes btn-ripple {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }

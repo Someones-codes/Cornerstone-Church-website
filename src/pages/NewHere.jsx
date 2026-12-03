@@ -1,19 +1,24 @@
 import SectionTitle from '../components/SectionTitle/SectionTitle'
+import PageHeader from '../components/PageHeader/PageHeader'
 import Button from '../components/Button/Button'
+import CallToAction from '../components/CallToAction/CallToAction'
 import FAQAccordion from '../components/FAQAccordion/FAQAccordion'
 import serviceTimes from '../data/serviceTimes'
 import faqs from '../data/faqs'
+import siteInfo from '../data/siteInfo'
+import usePageMeta from '../hooks/usePageMeta'
+import ctaImage from '../assets/images/backgrounds/new-here-cta.jpg'
 import './NewHere.css'
 
 function NewHere() {
+  usePageMeta(
+    'New Here?',
+    'Planning your first visit to Cornerstone Church? Find service times, directions, parking, children\'s church and answers to common questions.',
+  )
+
   return (
     <div>
-      <section className="page-header">
-        <div data-aos="fade-up">
-          <h1>New Here?</h1>
-          <p>We're so glad you're thinking of joining us</p>
-        </div>
-      </section>
+      <PageHeader title="New Here?" subtitle="We're so glad you're thinking of joining us" />
 
       <section className="expect-section">
         <SectionTitle
@@ -27,7 +32,7 @@ function NewHere() {
             <ul>
               {serviceTimes.map((service) => (
                 <li key={service.id}>
-                  {service.day} — {service.time} ({service.label})
+                  {service.day} {service.time} ({service.label})
                 </li>
               ))}
             </ul>
@@ -43,6 +48,13 @@ function NewHere() {
               your little ones are cared for while you attend.
             </p>
           </div>
+          <div className="expect-card" data-aos="fade-up">
+            <h3>Find Us</h3>
+            <p>{siteInfo.address}</p>
+            <div className="expect-card-action">
+              <Button text="Get Directions" href={siteInfo.directionsUrl} variant="primary" />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -51,13 +63,13 @@ function NewHere() {
         <FAQAccordion faqs={faqs} />
       </section>
 
-      <section className="cta">
-        <div className="cta-content" data-aos="fade-up">
-          <h2>We Can't Wait to Meet You</h2>
-          <p>Reach out and let us know you're planning to visit</p>
-          <Button text="Get In Touch" to="/contact" variant="outline" />
-        </div>
-      </section>
+      <CallToAction
+        title="We Can't Wait to Meet You"
+        text="Reach out and let us know you're planning to visit"
+        buttonText="Get In Touch"
+        buttonTo="/contact"
+        image={ctaImage}
+      />
     </div>
   )
 }

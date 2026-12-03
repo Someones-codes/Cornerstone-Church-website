@@ -1,0 +1,62 @@
+.page-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  padding: 72px 24px 64px;
+  text-align: center;
+}
+
+/* Four-color stripe along the bottom edge */
+.page-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--brand-stripe);
+}
+
+.page-header-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+}
+
+.page-header p {
+  margin-top: 12px;
+  color: #E5E5E5;
+  font-size: 1.05rem;
+}
+
+/* Photo version: big hero with a flat dark layer so the text stays readable */
+.page-header.has-image {
+  min-height: 55vh;
+  background-size: cover;
+  background-position: center 25%;
+  background-repeat: no-repeat;
+}
+
+.page-header.has-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(17, 17, 17, 0.6);
+}
+
+@media (min-width: 768px) {
+  .page-header h1 {
+    font-size: 3rem;
+  }
+
+  .page-header.has-image {
+    min-height: 60vh;
+  }
+}

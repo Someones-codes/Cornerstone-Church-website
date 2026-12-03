@@ -1,15 +1,25 @@
 import SectionTitle from '../components/SectionTitle/SectionTitle'
+import PageHeader from '../components/PageHeader/PageHeader'
+import LeaderCard from '../components/LeaderCard/LeaderCard'
 import coreValues from '../data/coreValues'
+import leaders from '../data/leaders'
+import usePageMeta from '../hooks/usePageMeta'
+import aboutHeaderImage from '../assets/images/backgrounds/about-header.jpg'
 import './About.css'
 
 function About() {
+  usePageMeta(
+    'About Us',
+    'Learn about the vision, mission, beliefs and core values of Cornerstone Church in Scottsville, Pietermaritzburg.',
+  )
+
   return (
     <div>
-      <section className="page-header">
-        <div data-aos="fade-up">
-          <h1>About Cornerstone Church</h1>
-        </div>
-      </section>
+      <PageHeader
+        title="About Cornerstone Church"
+        subtitle="A dynamic, vibrant family of believers"
+        image={aboutHeaderImage}
+      />
 
       <section className="story">
         <SectionTitle eyebrow="Our Story" title="How We Began" />
@@ -63,9 +73,23 @@ function About() {
 
       <section className="leadership">
         <SectionTitle eyebrow="Meet the Team" title="Our Leadership" />
-        <p className="story-text" data-aos="fade-up">
-          Leadership team details coming soon.
-        </p>
+        {leaders.length > 0 ? (
+          <div className="leaders-grid">
+            {leaders.map((leader) => (
+              <LeaderCard
+                key={leader.id}
+                name={leader.name}
+                title={leader.title}
+                bio={leader.bio}
+                image={leader.image}
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="story-text" data-aos="fade-up">
+            Leadership team details coming soon.
+          </p>
+        )}
       </section>
     </div>
   )

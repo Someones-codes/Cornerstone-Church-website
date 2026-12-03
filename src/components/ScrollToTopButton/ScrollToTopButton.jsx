@@ -1,26 +1,11 @@
-import { useState, useEffect } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowUp } from '@fortawesome/free-solid-svg-icons'
+import useScrolled from '../../hooks/useScrolled'
 import './ScrollToTopButton.css'
 
 function ScrollToTopButton() {
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    function handleScroll() {
-      if (window.scrollY > 400) {
-        setIsVisible(true)
-      } else {
-        setIsVisible(false)
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll)
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-    }
-  }, [])
+  // Our custom hook from Step 18: true once scrolled more than 400px
+  const isVisible = useScrolled(400)
 
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -31,6 +16,7 @@ function ScrollToTopButton() {
       className={isVisible ? 'scroll-top visible' : 'scroll-top'}
       onClick={scrollToTop}
       aria-label="Scroll to top"
+      tabIndex={isVisible ? 0 : -1}
     >
       <FontAwesomeIcon icon={faArrowUp} />
     </button>

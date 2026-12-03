@@ -1,24 +1,26 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faPhone, faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons'
-import { faWhatsapp, faInstagram } from '@fortawesome/free-brands-svg-icons'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import SectionTitle from '../components/SectionTitle/SectionTitle'
+import PageHeader from '../components/PageHeader/PageHeader'
 import ContactForm from '../components/ContactForm/ContactForm'
+import socials from '../data/socials'
+import siteInfo from '../data/siteInfo'
+import usePageMeta from '../hooks/usePageMeta'
 import './Contact.css'
 
 function Contact() {
+  usePageMeta(
+    'Contact Us',
+    'Get in touch with Cornerstone Church at 45 Ridge Road, Scottsville, Pietermaritzburg. Call, WhatsApp, email or send us a message.',
+  )
+
   return (
     <div>
-      <section className="page-header">
-        <div data-aos="fade-up">
-          <h1>Contact Us</h1>
-        </div>
-      </section>
+      <PageHeader title="Contact Us" />
 
       <section className="contact-section">
-        <SectionTitle
-          eyebrow="Get In Touch"
-          title="We'd Love to Hear From You"
-        />
+        <SectionTitle eyebrow="Get In Touch" title="We'd Love to Hear From You" />
 
         <div className="contact-grid">
           <div className="contact-info" data-aos="fade-up">
@@ -26,7 +28,11 @@ function Contact() {
               <FontAwesomeIcon icon={faLocationDot} className="contact-icon" />
               <div>
                 <h4>Address</h4>
-                <p>45 Ridge Road, Scottsville, Pietermaritzburg, South Africa, 3201</p>
+                <p>
+                  <a href={siteInfo.directionsUrl} target="_blank" rel="noopener noreferrer">
+                    {siteInfo.address}
+                  </a>
+                </p>
               </div>
             </div>
 
@@ -34,7 +40,9 @@ function Contact() {
               <FontAwesomeIcon icon={faPhone} className="contact-icon" />
               <div>
                 <h4>Phone</h4>
-                <p><a href="tel:+27683075346">068 307 5346</a></p>
+                <p>
+                  <a href={siteInfo.phoneLink}>{siteInfo.phoneDisplay}</a>
+                </p>
               </div>
             </div>
 
@@ -43,8 +51,8 @@ function Contact() {
               <div>
                 <h4>WhatsApp</h4>
                 <p>
-                  <a href="https://wa.me/27662358709" target="_blank" rel="noopener noreferrer">
-                    +27 66 235 8709
+                  <a href={siteInfo.whatsappLink} target="_blank" rel="noopener noreferrer">
+                    {siteInfo.whatsappDisplay}
                   </a>
                 </p>
               </div>
@@ -54,19 +62,24 @@ function Contact() {
               <FontAwesomeIcon icon={faEnvelope} className="contact-icon" />
               <div>
                 <h4>Email</h4>
-                <p><a href="mailto:admin@cornerstoneaog.co.za">admin@cornerstoneaog.co.za</a></p>
+                <p>
+                  <a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a>
+                </p>
               </div>
             </div>
 
             <div className="contact-socials">
-              <a
-                href="https://www.instagram.com/cornerstonechurchpmb"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Cornerstone Church on Instagram"
-              >
-                <FontAwesomeIcon icon={faInstagram} />
-              </a>
+              {socials.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                >
+                  <FontAwesomeIcon icon={social.icon} />
+                </a>
+              ))}
             </div>
           </div>
 
@@ -78,12 +91,12 @@ function Contact() {
 
       <section className="map-section" data-aos="fade-up">
         <iframe
-          title="Cornerstone Church Location"
-          src="https://www.google.com/maps?q=45+Ridge+Road,+Scottsville,+Pietermaritzburg,+3201&output=embed"
+          title="Map showing the location of Cornerstone Church"
+          src={siteInfo.mapEmbedUrl}
           width="100%"
           height="400"
           style={{ border: 0 }}
-          allowFullScreen=""
+          allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         ></iframe>

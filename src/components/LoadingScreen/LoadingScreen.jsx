@@ -3,8 +3,8 @@ import './LoadingScreen.css'
 
 function LoadingScreen() {
   return (
-    <div className="loading-screen">
-      <img src={logo} alt="Cornerstone Church" className="loading-logo" />
+    <div className="loading-screen" role="status" aria-label="Loading Cornerstone Church website">
+      <img src={logo} alt="" className="loading-logo" width="80" height="80" />
     </div>
   )
 }
