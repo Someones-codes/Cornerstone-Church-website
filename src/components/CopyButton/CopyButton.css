@@ -1,0 +1,27 @@
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid #8C8C8C;
+  border-radius: 6px;
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.copy-button:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Confirmation state */
+.copy-button.copied {
+  background-color: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-ink);
+}

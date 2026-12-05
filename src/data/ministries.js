@@ -51,7 +51,7 @@ const ministryList = [
     slug: 'outreach',
     title: 'Outreach',
     description: 'Taking the love of Christ beyond our walls through community service and evangelism.',
-    meetingTime: 'Monthly — see notice board',
+    meetingTime: 'See notice board',
   },
 ]
 

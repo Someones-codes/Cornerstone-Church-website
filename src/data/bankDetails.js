@@ -1,11 +1,36 @@
-// !!! MUST BE REPLACED WITH THE CHURCH'S REAL DETAILS BEFORE THE SITE GOES LIVE !!!
-// Get these from the church treasurer/admin and double check them.
-const bankDetails = [
-  { id: 1, label: 'Account Name', value: 'REPLACE WITH REAL ACCOUNT NAME' },
-  { id: 2, label: 'Bank', value: 'REPLACE WITH REAL BANK NAME' },
-  { id: 3, label: 'Account Number', value: 'REPLACE WITH REAL ACCOUNT NUMBER' },
-  { id: 4, label: 'Branch Code', value: 'REPLACE WITH REAL BRANCH CODE' },
-  { id: 5, label: 'Reference', value: 'Your name + "Offering" or "Tithe"' },
+// ==========================================================
+// GIVING ACCOUNTS
+// The Give page shows these cards in this order (Tithes first, then Projects).
+// To change a detail, edit the value here. To add another account, copy one block.
+// copyable: true adds a "Copy" button next to that value.
+// ==========================================================
+const givingAccounts = [
+  {
+    id: 'tithes',
+    title: 'Tithes & Offerings',
+    description: 'For your regular tithes and offerings.',
+    details: [
+      { label: 'Account Name', value: 'Assembly of God' },
+      { label: 'Bank', value: 'First National Bank (FNB)' },
+      { label: 'Branch', value: 'Boom Street' },
+      { label: 'Branch Code', value: '221325', copyable: true },
+      { label: 'Account Number', value: '50930131938', copyable: true },
+      { label: 'Reference', value: 'Your name + "Tithe" or "Offering"' },
+    ],
+  },
+  {
+    id: 'projects',
+    title: 'Support Specific Projects',
+    description: 'Support Missions, Church Projects, Kidszone and Campus Connect.',
+    details: [
+      { label: 'Account Name', value: 'Cornerstone Projects' },
+      { label: 'Bank', value: 'First National Bank (FNB)' },
+      { label: 'Branch', value: 'Hayfields' },
+      { label: 'Branch Code', value: '221425', copyable: true },
+      { label: 'Account Number', value: '62257788889', copyable: true },
+      { label: 'Reference', value: 'Your name + the project you are supporting' },
+    ],
+  },
 ]
 
-export default bankDetails
+export default givingAccounts

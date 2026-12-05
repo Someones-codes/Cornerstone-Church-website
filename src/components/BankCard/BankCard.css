@@ -1,0 +1,48 @@
+.bank-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--accent, var(--color-blue));
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  /* Leaves room for the sticky navbar when a jump link scrolls here */
+  scroll-margin-top: 110px;
+}
+
+.bank-card h3 {
+  color: var(--color-ink);
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.bank-card-description {
+  color: var(--color-muted);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.bank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.bank-row:last-child {
+  border-bottom: none;
+}
+
+.bank-label {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.bank-value {
+  color: var(--color-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

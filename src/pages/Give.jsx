@@ -1,13 +1,31 @@
 import SectionTitle from '../components/SectionTitle/SectionTitle'
 import PageHeader from '../components/PageHeader/PageHeader'
-import bankDetails from '../data/bankDetails'
+import BankCard from '../components/BankCard/BankCard'
+import givingAccounts from '../data/bankDetails'
 import usePageMeta from '../hooks/usePageMeta'
+import zapperQr from '../assets/images/give/zapper-qr.png'
+import appleIcon from '../assets/images/give/app-apple.png'
+import googlePlayIcon from '../assets/images/give/app-google-play.png'
+import huaweiIcon from '../assets/images/give/app-huawei.png'
 import './Give.css'
+
+// The three app stores Zapper is available on
+const storeIcons = [
+  { id: 'apple', src: appleIcon, alt: 'Apple App Store' },
+  { id: 'google-play', src: googlePlayIcon, alt: 'Google Play Store' },
+  { id: 'huawei', src: huaweiIcon, alt: 'Huawei AppGallery' },
+]
+
+// Quick-jump buttons: one per bank account, plus the QR code at the end
+const jumpLinks = [
+  ...givingAccounts.map((account) => ({ id: account.id, label: account.title })),
+  { id: 'zapper', label: 'Zapper QR Code' },
+]
 
 function Give() {
   usePageMeta(
     'Give',
-    'Support the work of Cornerstone Church through your tithes and offerings by EFT / bank transfer.',
+    'Give your tithes and offerings, or support missions and church projects, by EFT / bank transfer or Zapper QR code.',
   )
 
   return (
@@ -34,24 +52,56 @@ function Give() {
       </section>
 
       <section className="give-details">
-        <SectionTitle eyebrow="How to Give" title="EFT / Bank Transfer" />
-        <div className="give-grid">
-          <div className="bank-details" data-aos="fade-up">
-            {bankDetails.map((detail) => (
-              <div className="bank-row" key={detail.id}>
-                <span className="bank-label">{detail.label}</span>
-                <span className="bank-value">{detail.value}</span>
-              </div>
-            ))}
-          </div>
+        <SectionTitle
+          eyebrow="How to Give"
+          title="EFT / Bank Transfer"
+          subtitle="Choose where you would like your gift to go."
+        />
 
-          <div className="qr-placeholder" data-aos="fade-up">
-            <div className="qr-box">
-              <span>QR Code Coming Soon</span>
-            </div>
-            <p>Scan to give instantly via your banking app</p>
-          </div>
+        <nav className="give-jump" aria-label="Ways to give">
+          <span className="give-jump-label">Jump to:</span>
+          {jumpLinks.map((link) => (
+            <a key={link.id} href={`#${link.id}`}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="bank-grid">
+          {givingAccounts.map((account) => (
+            <BankCard
+              key={account.id}
+              id={account.id}
+              title={account.title}
+              description={account.description}
+              details={account.details}
+            />
+          ))}
         </div>
+      </section>
+
+      <section className="zapper-section" id="zapper">
+        <SectionTitle eyebrow="Or Give by QR Code" title="Zapper" />
+        <figure className="zapper-card" data-aos="fade-up">
+          <img
+            className="zapper-qr"
+            src={zapperQr}
+            alt="Zapper QR code for Cornerstone Church. Scan it with the Zapper app to pay."
+            width="1380"
+            height="1380"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>Zapper QR code</strong>
+            <span className="zapper-scan">Scan to pay</span>
+            <span className="zapper-apps-label">Get the Zapper app on</span>
+            <span className="zapper-apps">
+              {storeIcons.map((icon) => (
+                <img key={icon.id} src={icon.src} alt={icon.alt} height="32" loading="lazy" />
+              ))}
+            </span>
+          </figcaption>
+        </figure>
       </section>
 
       <section className="thank-you">
