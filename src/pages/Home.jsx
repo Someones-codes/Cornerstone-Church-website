@@ -27,7 +27,7 @@ const previewMinistries = [...ministries]
 function Home() {
   usePageMeta(
     '',
-    'Cornerstone  in Scottsville, Pietermaritzburg: a dynamic, vibrant family of believers. Join us on Sundays at 9:00 AM.',
+    'Cornerstone Church in Scottsville, Pietermaritzburg: a dynamic, vibrant family of believers. Join us on Sundays at 9:00 AM.',
   )
 
   return (
@@ -107,7 +107,7 @@ function Home() {
           />
           <GalleryGrid images={galleryImages.slice(0, 8)} />
           <div className="section-action">
-            <Button text="See More on Facebook" href={siteInfo.facebook} variant="primary" />
+            <Button text="View Full Gallery" to="/gallery" variant="primary" />
           </div>
         </section>
       )}

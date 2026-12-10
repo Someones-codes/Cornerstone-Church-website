@@ -11,6 +11,7 @@ import PageTransition from './components/PageTransition/PageTransition'
 import Home from './pages/Home'
 import About from './pages/About'
 import Ministries from './pages/Ministries'
+import Gallery from './pages/Gallery'
 import NewHere from './pages/NewHere'
 import Give from './pages/Give'
 import Contact from './pages/Contact'
@@ -51,6 +52,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/ministries" element={<Ministries />} />
+            <Route path="/gallery" element={<Gallery />} />
             <Route path="/new-here" element={<NewHere />} />
             <Route path="/give" element={<Give />} />
             <Route path="/contact" element={<Contact />} />

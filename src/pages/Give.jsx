@@ -59,7 +59,7 @@ function Give() {
         />
 
         <nav className="give-jump" aria-label="Ways to give">
-          <span className="give-jump-label">Jump to:</span>
+          <span className="give-jump-label">Jump to:</span><br></br><br></br>
           {jumpLinks.map((link) => (
             <a key={link.id} href={`#${link.id}`}>
               {link.label}

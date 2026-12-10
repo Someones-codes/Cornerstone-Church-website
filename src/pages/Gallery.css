@@ -1,0 +1,11 @@
+.gallery-section {
+  padding: 64px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-empty {
+  text-align: center;
+  color: var(--color-muted);
+  padding: 32px 0;
+}

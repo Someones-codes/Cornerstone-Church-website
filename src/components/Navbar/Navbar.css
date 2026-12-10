@@ -167,7 +167,7 @@
   color: var(--color-white);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .navbar-toggle {
     display: none;
   }
@@ -176,7 +176,7 @@
     position: static;
     flex-direction: row;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
     padding: 0;
     box-shadow: none;
     opacity: 1;

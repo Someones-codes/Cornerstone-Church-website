@@ -14,6 +14,32 @@
   background-color: var(--color-surface);
 }
 
+/* Gallery page: tiles wrap and the last row is centred, however many photos there are */
+.gallery-grid--large {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.gallery-grid--large .gallery-item {
+  flex: 0 0 calc((100% - 12px) / 2);
+}
+
+/* The photo is a button so keyboard users can open it too */
+.gallery-item-button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.gallery-item-button:focus-visible {
+  outline-offset: -4px;
+}
+
 .gallery-item img {
   width: 100%;
   height: 100%;
@@ -31,5 +57,124 @@
   .gallery-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
+  }
+
+  /* Bigger tiles on the Gallery page: three across */
+  .gallery-grid--large {
+    gap: 20px;
+  }
+
+  .gallery-grid--large .gallery-item {
+    flex-basis: calc((100% - 40px) / 3);
+  }
+}
+
+/* ==========================================================
+   LIGHTBOX (full-screen photo viewer)
+   ========================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 16px 24px;
+  background-color: rgba(0, 0, 0, 0.92);
+  animation: lightbox-in 0.2s ease;
+}
+
+.lightbox-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+/* Shown at its natural size when small, never stretched bigger than the file */
+.lightbox-figure img {
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 1100px);
+  max-height: 74vh;
+  object-fit: contain;
+  border-radius: var(--radius);
+}
+
+.lightbox-figure figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-white);
+  text-align: center;
+}
+
+.lightbox-count {
+  color: #BDBDBD;
+  font-size: 0.85rem;
+}
+
+.lightbox button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.lightbox button:hover {
+  background-color: rgba(255, 255, 255, 0.32);
+}
+
+.lightbox button:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev {
+  left: 8px;
+}
+
+.lightbox-next {
+  right: 8px;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .lightbox-prev {
+    left: 24px;
+  }
+
+  .lightbox-next {
+    right: 24px;
   }
 }
