@@ -6,16 +6,25 @@
   justify-content: center;
   background-color: var(--color-ink);
   background-size: cover;
-  background-position: center;
+  background-position: center 72%;
   background-repeat: no-repeat;
   overflow: hidden;
+}
+
+/* The hero photo has a lyrics screen in the middle, so on phones
+   the text sits lower, over the dark crowd, instead of covering it. */
+@media (max-width: 767px) {
+  .hero {
+    align-items: flex-end;
+    padding-bottom: 56px;
+  }
 }
 
 /* Flat dark layer so the text stays readable over any photo */
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(17, 17, 17, 0.6);
+  background-color: rgba(17, 17, 17, 0.38);
 }
 
 .hero::after {

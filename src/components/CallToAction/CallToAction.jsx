@@ -3,8 +3,10 @@ import './CallToAction.css'
 
 // The big coloured band near the bottom of a page.
 // With an `image` it becomes a photo background; without one it is solid pink.
-function CallToAction({ title, text, buttonText, buttonTo, image }) {
-  const style = image ? { backgroundImage: `url(${image})` } : undefined
+function CallToAction({ title, text, buttonText, buttonTo, image, position }) {
+  const style = image
+    ? { backgroundImage: `url(${image})`, ...(position && { backgroundPosition: position }) }
+    : undefined
 
   return (
     <section className={image ? 'cta has-image' : 'cta'} style={style}>

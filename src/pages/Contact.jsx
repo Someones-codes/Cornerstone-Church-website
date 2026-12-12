@@ -7,6 +7,7 @@ import ContactForm from '../components/ContactForm/ContactForm'
 import socials from '../data/socials'
 import siteInfo from '../data/siteInfo'
 import usePageMeta from '../hooks/usePageMeta'
+import headerImage from '../assets/images/backgrounds/contact-header.jpg'
 import './Contact.css'
 
 function Contact() {
@@ -17,7 +18,7 @@ function Contact() {
 
   return (
     <div>
-      <PageHeader title="Contact Us" />
+      <PageHeader title="Contact Us" image={headerImage} position="center 40%" />
 
       <section className="contact-section">
         <SectionTitle eyebrow="Get In Touch" title="We'd Love to Hear From You" />

@@ -8,6 +8,7 @@ import faqs from '../data/faqs'
 import siteInfo from '../data/siteInfo'
 import usePageMeta from '../hooks/usePageMeta'
 import ctaImage from '../assets/images/backgrounds/new-here-cta.jpg'
+import headerImage from '../assets/images/backgrounds/new-here-header.jpg'
 import './NewHere.css'
 
 function NewHere() {
@@ -18,7 +19,12 @@ function NewHere() {
 
   return (
     <div>
-      <PageHeader title="New Here?" subtitle="We're so glad you're thinking of joining us" />
+      <PageHeader
+        title="New Here?"
+        subtitle="We're so glad you're thinking of joining us"
+        image={headerImage}
+        position="center 40%"
+      />
 
       <section className="expect-section">
         <SectionTitle

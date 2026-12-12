@@ -147,10 +147,30 @@
 
 /* ---------- Thank you ---------- */
 .thank-you {
+  position: relative;
   background-color: var(--color-ink);
+  background-size: cover;
+  background-position: center 47%;
+  background-repeat: no-repeat;
   color: var(--color-white);
   text-align: center;
-  padding: 64px 24px;
+  padding: 96px 24px;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thank-you::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(17, 17, 17, 0.55);
+}
+
+.thank-you > div {
+  position: relative;
+  z-index: 1;
 }
 
 .thank-you h2 {
@@ -169,5 +189,30 @@
 @media (min-width: 768px) {
   .bank-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Keep the text clear of the child's face in the photo */
+@media (max-width: 767px) {
+  .thank-you {
+    align-items: flex-end;
+    padding-bottom: 40px;
+  }
+}
+
+@media (min-width: 768px) {
+  .thank-you {
+    justify-content: flex-start;
+    padding-left: 8%;
+    padding-right: 8%;
+  }
+
+  .thank-you > div {
+    text-align: left;
+    max-width: 440px;
+  }
+
+  .thank-you p {
+    margin: 0;
   }
 }

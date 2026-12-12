@@ -7,6 +7,7 @@ import zapperQr from '../assets/images/give/zapper-qr.png'
 import appleIcon from '../assets/images/give/app-apple.png'
 import googlePlayIcon from '../assets/images/give/app-google-play.png'
 import huaweiIcon from '../assets/images/give/app-huawei.png'
+import thankYouImage from '../assets/images/backgrounds/give-thank-you.jpg'
 import './Give.css'
 
 // The three app stores Zapper is available on
@@ -59,7 +60,7 @@ function Give() {
         />
 
         <nav className="give-jump" aria-label="Ways to give">
-          <span className="give-jump-label">Jump to:</span><br></br><br></br>
+          <span className="give-jump-label">Jump to:</span>
           {jumpLinks.map((link) => (
             <a key={link.id} href={`#${link.id}`}>
               {link.label}
@@ -104,7 +105,7 @@ function Give() {
         </figure>
       </section>
 
-      <section className="thank-you">
+      <section className="thank-you" style={{ backgroundImage: `url(${thankYouImage})` }}>
         <div data-aos="fade-up">
           <h2>Thank You</h2>
           <p>

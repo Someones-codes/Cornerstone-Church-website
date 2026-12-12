@@ -10,13 +10,8 @@ import siteInfo from '../data/siteInfo'
 import usePageMeta from '../hooks/usePageMeta'
 import './Home.css'
 
-// Hosted church hero image (Unsplash, free to use)
-const heroImage =
-  'https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1920&q=80'
-
-// CTA section background image (Unsplash, free to use)
-const ctaImage =
-  'https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1920&q=80'
+import heroImage from '../assets/images/backgrounds/home-hero.jpg'
+import ctaImage from '../assets/images/backgrounds/home-cta.jpg'
 
 // Ministries that already have a photo are shown first in the preview.
 // As more photos are added, the preview fills up with them automatically.
@@ -118,6 +113,7 @@ function Home() {
         buttonText="Plan Your Visit"
         buttonTo="/new-here"
         image={ctaImage}
+        position="center 35%"
       />
     </div>
   )

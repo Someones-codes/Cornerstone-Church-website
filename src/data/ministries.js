@@ -16,7 +16,7 @@ const ministryList = [
     slug: 'campus-connect',
     title: 'Campus Connect',
     description: 'A community for young adults navigating life, career, and faith together.',
-    meetingTime: 'Wednesdays, 6:00 PM',
+    meetingTime: 'Fridays, 6:00 PM',
   },
   {
     id: 4,

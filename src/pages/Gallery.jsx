@@ -6,6 +6,8 @@ import CallToAction from '../components/CallToAction/CallToAction'
 import { galleryImages } from '../data/images'
 import siteInfo from '../data/siteInfo'
 import usePageMeta from '../hooks/usePageMeta'
+import headerImage from '../assets/images/backgrounds/gallery-header.jpg'
+import ctaImage from '../assets/images/backgrounds/gallery-cta.jpg'
 import './Gallery.css'
 
 function Gallery() {
@@ -16,7 +18,7 @@ function Gallery() {
 
   return (
     <div>
-      <PageHeader title="Gallery" subtitle="Life at Cornerstone" />
+      <PageHeader title="Gallery" subtitle="Life at Cornerstone" image={headerImage} position="center 62%" />
 
       <section className="gallery-section">
         <SectionTitle
@@ -41,6 +43,8 @@ function Gallery() {
         text="We'd love to meet you this Sunday"
         buttonText="Plan Your Visit"
         buttonTo="/new-here"
+        image={ctaImage}
+        position="center 30%"
       />
     </div>
   )
